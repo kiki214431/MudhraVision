@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MudhraVision - AI-Driven Pose Correction</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">🎭</span>
+                <h1>MudhraVision</h1>
+            </div>
+            <p class="tagline">AI-Driven Pose Correction for Classical Dancers</p>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-indicator"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Left Panel: Video Feed -->
+        <div class="panel left-panel">
+            <div class="panel-header">
+                <h2>Live Pose Detection</h2>
+                <div class="control-buttons">
+                    <button id="startCameraBtn" class="btn btn-primary">Start Camera</button>
+                    <button id="stopCameraBtn" class="btn btn-secondary" disabled>Stop Camera</button>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="poseCanvas"></canvas>
+                <div class="camera-status" id="cameraStatus">Camera Ready</div>
+            </div>
+
+            <div class="input-section">
+                <p>Or upload a video file:</p>
+                <input type="file" id="videoUpload" accept="video/*" />
+                <button id="uploadBtn" class="btn btn-secondary">Analyze Video</button>
+            </div>
+        </div>
+
+        <!-- Right Panel: AI Telemetry Dashboard -->
+        <div class="panel right-panel">
+            <div class="panel-header">
+                <h2>AI Telemetry Dashboard</h2>
+                <div class="refresh-indicator" id="refreshIndicator">●</div>
+            </div>
+
+            <!-- Main Accuracy Score -->
+            <div class="telemetry-card accuracy-card">
+                <div class="card-title">Posture Accuracy Score</div>
+                <div class="large-metric">
+                    <span id="accuracyScore">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="accuracyProgressBar"></div>
+                </div>
+                <div class="status-text" id="accuracyStatus">Waiting for pose detection...</div>
+            </div>
+
+            <!-- Angle Metrics -->
+            <div class="telemetry-card angles-card">
+                <div class="card-title">Joint Angles (degrees)</div>
+                <div class="angle-grid">
+                    <div class="angle-item">
+                        <span class="angle-label">Left Knee</span>
+                        <span class="angle-value" id="leftKneeAngle">--°</span>
+                        <div class="mini-progress" id="leftKneeProgress"></div>
+                    </div>
+                    <div class="angle-item">
+                        <span class="angle-label">Right Knee</span>
+                        <span class="angle-value" id="rightKneeAngle">--°</span>
+                        <div class="mini-progress" id="rightKneeProgress"></div>
+                    </div>
+                    <div class="angle-item">
+                        <span class="angle-label">Left Arm</span>
+                        <span class="angle-value" id="leftArmAngle">--°</span>
+                        <div class="mini-progress" id="leftArmProgress"></div>
+                    </div>
+                    <div class="angle-item">
+                        <span class="angle-label">Right Arm</span>
+                        <span class="angle-value" id="rightArmAngle">--°</span>
+                        <div class="mini-progress" id="rightArmProgress"></div>
+                    </div>
+                    <div class="angle-item">
+                        <span class="angle-label">Left Hip</span>
+                        <span class="angle-value" id="leftHipAngle">--°</span>
+                        <div class="mini-progress" id="leftHipProgress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posture Analysis -->
+            <div class="telemetry-card posture-card">
+                <div class="card-title">Posture Analysis</div>
+                <div id="postureAnalysis" class="posture-analysis">
+                    <div class="analysis-item empty">No pose detected</div>
+                </div>
+            </div>
+
+            <!-- Correction Flags -->
+            <div class="telemetry-card corrections-card">
+                <div class="card-title">Corrections Needed</div>
+                <div id="correctionFlags" class="correction-flags">
+                    <div class="correction-item empty">All postures aligned perfectly!</div>
+                </div>
+            </div>
+
+            <!-- Real-time Feedback -->
+            <div class="telemetry-card feedback-card">
+                <div class="card-title">Real-time Feedback</div>
+                <textarea id="feedbackInput" placeholder="Share your experience..." rows="3"></textarea>
+                <button id="submitFeedbackBtn" class="btn btn-primary">Submit Feedback</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MudhraVision | AI-Powered Classical Dance Pose Correction</p>
+        <p>Powered by Google MediaPipe | Flask Backend | Modern Web Technologies</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

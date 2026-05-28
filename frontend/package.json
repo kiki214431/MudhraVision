@@ -1,0 +1,28 @@
+{
+  "name": "mudhravision-frontend",
+  "version": "1.0.0",
+  "description": "AI-Driven Pose Correction for Classical Dancers - Frontend",
+  "main": "main.js",
+  "scripts": {
+    "start": "http-server",
+    "dev": "http-server -c-1",
+    "build": "echo 'No build step required for this frontend'"
+  },
+  "keywords": [
+    "pose",
+    "detection",
+    "mediapipe",
+    "classical-dance",
+    "glassmorphism",
+    "ai"
+  ],
+  "author": "MudhraVision Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "@mediapipe/drawing_utils": "^0.5.1635989375",
+    "@mediapipe/pose": "^0.5.1635989375"
+  }
+}

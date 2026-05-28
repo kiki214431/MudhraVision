@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(py --version 2>&1)",
+      "PowerShell(py -m pip --version 2>&1)"
+    ]
+  }
+}
